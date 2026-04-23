@@ -2,11 +2,18 @@ package com.example.financeapp
 
 class FinanceManager {
 
-    private val savingsPercent = 22.0
+    private val lastName = "ცხოვრებაშვილი"
+    private val birthMonth = 10
+
+    fun getSavingsPercent(): Int {
+        return lastName.length + birthMonth
+    }
 
     fun calculateResult(financeModel: FinanceModel): String {
+
+        val savingsPercent = getSavingsPercent()
         val totalExpenses = financeModel.rent + financeModel.food
-        val savingsAmount = financeModel.salary * (savingsPercent / 100.0)
+        val savingsAmount = financeModel.salary * savingsPercent / 100
         val remainingMoney = financeModel.salary - totalExpenses - savingsAmount
 
         return """
@@ -22,7 +29,6 @@ class FinanceManager {
     }
 
     fun isSalaryLessThanExpenses(financeModel: FinanceModel): Boolean {
-        val totalExpenses = financeModel.rent + financeModel.food
-        return financeModel.salary < totalExpenses
+        return financeModel.salary < (financeModel.rent + financeModel.food)
     }
 }
