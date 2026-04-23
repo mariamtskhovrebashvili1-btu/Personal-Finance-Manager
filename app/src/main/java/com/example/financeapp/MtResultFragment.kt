@@ -55,10 +55,14 @@ class MtResultFragment : Fragment() {
         if (financeManager.isSalaryLessThanExpenses(financeModel)) {
             binding.mtTextResult.setTextColor(Color.RED)
         } else {
-            binding.mtTextResult.setTextColor(Color.GREEN)
+            binding.mtTextResult.setTextColor(Color.parseColor("#1B8A3B"))
         }
 
         binding.mtTextIdentity.text = "მარიამ ცხოვრებაშვილი, 2000"
+
+        binding.mtButtonBack.setOnClickListener {
+            parentFragmentManager.popBackStack()
+        }
     }
 
     companion object {

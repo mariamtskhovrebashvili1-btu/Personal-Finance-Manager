@@ -12,8 +12,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Finance Result"
-        android:textSize="24sp"
+        android:textAlignment="center"
+        android:textColor="#9463E9"
+        android:textSize="28sp"
         android:textStyle="bold"
+        android:fontFamily="serif-monospace"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -22,7 +25,9 @@
         android:id="@+id/mt_text_result"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="28dp"
+        android:background="#F5F5F5"
+        android:padding="16dp"
         android:text="Result will appear here"
         android:textSize="18sp"
         app:layout_constraintTop_toBottomOf="@id/mt_text_result_title"
@@ -30,13 +35,35 @@
         app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
-        android:id="@+id/mt_text_identity"
+        android:id="@+id/mt_text_identity_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text=""
+        android:text="Student:"
+        android:textStyle="bold"
         android:textSize="16sp"
         app:layout_constraintTop_toBottomOf="@id/mt_text_result"
         app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/mt_text_identity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text=""
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/mt_text_identity_label"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/mt_button_back"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:text="Back"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/mt_text_identity"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

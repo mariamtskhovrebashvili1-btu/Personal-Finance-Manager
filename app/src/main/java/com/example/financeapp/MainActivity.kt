@@ -15,18 +15,20 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        init()
+        if (savedInstanceState == null) {
+            loadFragment(MtInputFragment())
+        }
     }
 
-    private fun init() {
-        loadFragment(MtInputFragment())
-    }
-
-    fun loadFragment(fragment: Fragment) {
-        supportFragmentManager
+    fun loadFragment(fragment: Fragment, addToBackStack: Boolean = false) {
+        val transaction = supportFragmentManager
             .beginTransaction()
             .replace(R.id.mt_fragment_container, fragment)
-            .addToBackStack(null)
-            .commit()
+
+        if (addToBackStack) {
+            transaction.addToBackStack(null)
+        }
+
+        transaction.commit()
     }
 }
